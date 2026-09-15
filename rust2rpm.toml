@@ -1,0 +1,3 @@
+[tests]
+skip = ["agent", "channel", "session::keepalive", "session::scp_recv", "session::block_directions", "session::smoke_handshake", "session::smoke_userauth_banner", "session::scp_send", "sftp", "session::keyboard_interactive"]
+comments = ["Most tests fail due to requiring a localhost connection"]

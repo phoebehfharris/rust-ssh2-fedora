@@ -5,9 +5,9 @@
 %global crate ssh2
 
 Name:           rust-ssh2
-Version:        0.9.5
+Version:        0.9.6
 Release:        %autorelease
-Summary:        Bindings to libssh2 for interacting with SSH servers. 
+Summary:        Bindings to libssh2 for interacting with SSH servers.
 
 License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/ssh2
@@ -87,7 +87,19 @@ use the "vendored-openssl" feature of the "%{crate}" crate.
 
 %if %{with check}
 %check
-%cargo_test
+# * Most tests fail due to requiring a localhost connection
+%{cargo_test -- -- %{shrink:
+    --skip agent
+    --skip channel
+    --skip session::keepalive
+    --skip session::scp_recv
+    --skip session::block_directions
+    --skip session::smoke_handshake
+    --skip session::smoke_userauth_banner
+    --skip session::scp_send
+    --skip sftp
+    --skip session::keyboard_interactive
+}}
 %endif
 
 %changelog
